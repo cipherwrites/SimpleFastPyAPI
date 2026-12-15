@@ -1,13 +1,23 @@
 # Simple FastAPI Py
 
-## My Awesome FastAPI Project
+A simple REST API for CRUD operations on users, built with Python, FastAPI and SQLAlchemy.
+
+## Table of contents
+
+- [Overview](#overview)
+- [Installation](#installation)
+- [Usage](#usage)
+- [License](#license)
+
+## Overview
 
 This is a simple REST API built with Python and FastAPI and SQLAlchemy for CRUD operations (Create, Read, Update, Delete) on users.
-FastAPI is a powerful web framework for building APIs.
+FastAPI is a web framework for building APIs.
 
 ## Installation
 
 Clone this repository to your local machine:
+
 ```bash
 git clone https://github.com/BaseMax/SimpleFastPyAPI
 ```
@@ -44,9 +54,9 @@ uvicorn main:app --reload
 
 The application will start and be available at http://localhost:8000.
 
-## API Endpoints
+## Usage
 
-### Retrieve a list of users:
+### Retrieve a list of users
 
 ```http
 GET /users
@@ -57,6 +67,7 @@ Returns a list of all users in the system:
 ```console
 curl http://localhost:8000/users/ -H "Accept: application/json"
 ```
+
 Response:
 
 ```json
@@ -82,17 +93,20 @@ Response:
 ]
 ```
 
-### Retrieve details for a specific user:
+### Retrieve details for a specific user
 
 ```http
 GET /users/{user_id}
 ```
+
 Returns details for a specific user with the given user_id:
 
 ```console
 curl http://localhost:8000/users/1 -H "Accept: application/json"
 ```
+
 Response:
+
 ```json
 {
     "email": "alice@example.com",
@@ -119,6 +133,7 @@ curl -X POST http://localhost:8000/users/
    -H 'Content-Type: application/json'
    -d '{"name":"Ali","password":"123456", "email": "AliAhmadi@gmail.com"}'
 ```
+
 Response:
 
 ```json
@@ -130,23 +145,25 @@ Response:
 }
 ```
 
-
 ### Update an existing user
+
 ```http
 PUT /users/{user_id}
 ```
 
 Updates an existing user with the given user_id. The request body should include a JSON object with the following properties:
 
-  -  `name` (string): the new name for the user
-  -  `email` (string): the new email address for the user
+  - `name` (string): the new name for the user
+  - `email` (string): the new email address for the user
 
 ```console
 curl -X PUT http://localhost:8000/users/1
      -H "Accept: application/json"
      -d '{"name": "Reza", "email": "reza@yahoo.com"}'
 ```
+
 Response:
+
 ```json
 {"message": "User updated successfully"}
 ```
@@ -164,12 +181,13 @@ curl -X DELETE http://localhost:8000/2
 ```
 
 Response:
+
 ```json
 {"message": "User deleted successfully"}
 ```
 
 ## License
 
-This project is licensed under the GPL-3.0 License - see the LICENSE file for details.
+This project is licensed under the GPL-3.0 License. See the [LICENSE](LICENSE) file for details.
 
 Copyright 2023, Max Base
